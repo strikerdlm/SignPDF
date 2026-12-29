@@ -202,6 +202,7 @@ header h1 {
     display: none;
 }
 
+.signature-item:focus-within .remove-btn,
 .signature-item:hover .remove-btn {
     display: block;
 }
@@ -414,7 +415,13 @@ header h1 {
     border-color: rgba(102, 126, 234, 0.6);
 }
 
+.pdf-page {
+    position: relative;
+    max-width: 100%;
+}
+
 #pdfCanvas {
+    width: 100%;
     max-width: 100%;
     height: auto;
     display: block;
@@ -428,7 +435,7 @@ header h1 {
     opacity: 0;
     transition: opacity 0.2s ease-out;
     cursor: move;
-    border: 2px solid rgba(102, 126, 234, 0.8);
+    outline: 2px solid rgba(102, 126, 234, 0.8);
     border-radius: 6px;
     box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
     background: rgba(255, 255, 255, 0.1);
@@ -438,7 +445,6 @@ header h1 {
 
 .signature-preview.visible {
     opacity: 1;
-    pointer-events: all;
 }
 
 .signature-preview:hover {
@@ -600,10 +606,9 @@ footer {
 .placed-signature {
     position: absolute;
     pointer-events: all;
-    border: 2px solid rgba(56, 161, 105, 0.6);
+    outline: 2px solid rgba(56, 161, 105, 0.6);
     border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    transition: box-shadow 0.2s ease;
     background: rgba(255, 255, 255, 0.1);
 }
 
@@ -629,15 +634,12 @@ footer {
     border-radius: 50%;
     width: 18px;
     height: 18px;
-    font-size: 10px;
+    font-size: 14px;
     cursor: pointer;
-    display: none;
     z-index: 20;
 }
 
-.placed-signature:hover .remove-signature {
-    display: block;
-}
+
 
 .placed-signatures-info {
     background: rgba(255, 255, 255, 0.95);
@@ -732,4 +734,50 @@ input:focus,
 select:focus {
     outline: 2px solid rgba(102, 126, 234, 0.6);
     outline-offset: 2px;
+}
+
+.select-image {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: -3px;
+}
+
+.pdf-container[aria-busy="true"]::after {
+    content: "Rendering page…";
+    position: absolute;
+    top: 1rem;
+    color: white;
+}
+
+#notice:not(:empty) {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90vw;
+    padding: 1rem;
+    border-radius: 12px;
+    background: #065f46;
+    color: white;
+    z-index: 30;
+}
+
+#notice.error:not(:empty) {
+    background: #991b1b;
+}
+
+@media (hover: none) {
+    .signature-item .remove-btn, .placed-signature .remove-signature {
+        display: block;
+        width: 28px;
+        height: 28px;
+    }
 }
