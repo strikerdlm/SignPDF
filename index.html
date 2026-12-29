@@ -29,23 +29,23 @@
         </div>
 
         <div class="upload-section">
-            <div class="upload-area" id="pdfUpload">
+                <input type="file" id="pdfInput" accept=".pdf" hidden>
+            <div class="upload-area" id="pdfUpload" role="button" tabindex="0" aria-label="Choose PDF document">
                 <div class="upload-content">
                     <div class="upload-icon">📄</div>
                     <h3>Upload PDF Document</h3>
                     <p>Drop your PDF here or click to browse</p>
-                    <input type="file" id="pdfInput" accept=".pdf" hidden>
                 </div>
             </div>
 
             <div class="signature-management">
                 <h3>📝 Signature & Image Library</h3>
-                <div class="signature-upload-area" id="signatureUpload">
+                    <input type="file" id="signatureInput" accept=".png,.jpg,.jpeg" multiple hidden>
+                <div class="signature-upload-area" id="signatureUpload" role="button" tabindex="0" aria-label="Choose signature images">
                     <div class="upload-content">
                         <div class="upload-icon">✍️</div>
                         <h4>Add New Signature/Image</h4>
                         <p>Drop PNG/JPG files here or click to browse</p>
-                        <input type="file" id="signatureInput" accept=".png,.jpg,.jpeg" multiple hidden>
                     </div>
                 </div>
                 
@@ -74,14 +74,16 @@
                     <span id="opacityValue">100%</span>
                 </div>
                 <div class="placement-info">
-                    <p>🎯 <strong>Instructions:</strong> Click on any signature from your library, then click on the PDF to place it. You can place multiple signatures!</p>
+                    <p>🎯 <strong>Instructions:</strong> Click on any signature from your library, then click on the PDF to place it. Or use the arrow keys on the page and press Enter to place it.</p>
                 </div>
             </div>
 
             <div class="pdf-container">
-                <canvas id="pdfCanvas"></canvas>
-                <div id="signaturePreview" class="signature-preview"></div>
-                <div id="placedSignatures" class="placed-signatures-container"></div>
+                <div class="pdf-page">
+                    <canvas id="pdfCanvas" tabindex="0" aria-label="Use arrow keys to move the selected signature and Enter to place it"></canvas>
+                    <div id="signaturePreview" class="signature-preview"></div>
+                    <div id="placedSignatures" class="placed-signatures-container"></div>
+                </div>
             </div>
 
             <div class="placed-signatures-info" id="placedSignaturesInfo" style="display: none;">
@@ -101,6 +103,7 @@
         </div>
     </div>
 
+    <div id="notice" role="status"></div>
     <footer>
         <p>Made with ❤️ and questionable life choices by BadByte for BadBite in 2025</p>
     </footer>
